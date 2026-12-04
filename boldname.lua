@@ -3,7 +3,7 @@ function Div(div)
     print("Found reference div: "..div.identifier)
     return pandoc.walk_block(div, {
       Str = function(el)
-        if el.text:match("^Jansen[, %.%s]*$") then
+        if el.text:match("^Jansen, D.A.[, %.%s]*$") then
           print("Found name to bold: "..el.text)
           return pandoc.Strong{ pandoc.Str(el.text) }
           end
